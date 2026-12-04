@@ -1,0 +1,83 @@
+{
+  "version": "2.0-entwurf",
+  "stand": "2026-12-04",
+  "hinweis": "Alle Defaults hier. Aendern = diese Datei aendern + Eintrag in SPEC.md Abschnitt Changelog. Defaults max_verlust_pct und stop_buchung sind von Flo noch nicht ausdruecklich bestaetigt.",
+
+  "universum": {
+    "indizes": ["S&P 500", "Nasdaq 100"],
+    "datei": "data/universum.csv"
+  },
+
+  "ausgabe": {
+    "max_kandidaten": 3,
+    "beobachtungsliste_auffuellen_bis": 3,
+    "max_kandidaten_pro_sektor": 1
+  },
+
+  "earnings": {
+    "hart_ausschliessen_unter_tagen": 7,
+    "hinweis_tage_von": 7,
+    "hinweis_tage_bis": 28
+  },
+
+  "technik": {
+    "macd_ueber_signal": true,
+    "macd_hist_steigend_tage": 3,
+    "rsi_steigend_tage": 3,
+    "kurs_mindestens_sma20": true,
+    "trendlinie": {"pivot_fenster_tage": 2, "lookback_tage": 45, "punkte": 2},
+    "pool_b_muss_ueber_sma20_schliessen": true
+  },
+
+  "setup": {
+    "einstieg": "limit_pullback_zone",
+    "einstieg_gueltig_handelstage": 5,
+    "ziel_quelle": ["level_historie_250t", "measured_move"],
+    "stop_min_atr_unter_einstieg": 1.5,
+    "crv_min": 2.0
+  },
+
+  "risiko": {
+    "max_verlust_pct": 25,
+    "hebel_formel": "max_verlust_pct / stop_abstand_pct",
+    "hebel_min": 3,
+    "hebel_max": 10,
+    "adx_unter_20_hebel_max": 5,
+    "adx_unter_20_und_atr_pct_ab": 3.0,
+    "adx_unter_20_und_hohe_atr": "kein_trade"
+  },
+
+  "produkt": {
+    "broker": "Trade Republic",
+    "typ": "Knock-out Long (Turbo / Open End Turbo)",
+    "emittenten": ["HSBC", "Societe Generale", "Citi", "UBS"],
+    "emittenten_quelle": "kagels-trading.de, 31.10.2026 (Sekundaerquelle, beim ersten Trade in der App pruefen)",
+    "barriere_min_atr_unter_stop": 1.0,
+    "spread_max_pct": 1.5,
+    "handelszeit_us_werte": "15:30-22:00 Berlin",
+    "gebuehr_pro_order_eur": 1.0,
+    "stop_loss_order_verfuegbar": true
+  },
+
+  "buchung": {
+    "stop": "intraday",
+    "stop_bei_luecke": "eroeffnungskurs",
+    "ziel": "intraday",
+    "ziel_bei_luecke": "eroeffnungskurs",
+    "ziel_trigger": "untere_grenze_zielzone",
+    "gleicher_tag_stop_und_ziel": "stop",
+    "zeitstopp_handelstage": 20,
+    "zeitstopp_kurs": "schlusskurs"
+  },
+
+  "lauf": {
+    "zeitpunkt": "Montag 07:00 Europe/Berlin",
+    "datenbasis": "letzter vollstaendiger Schlusskurs (Freitag)"
+  },
+
+  "auswertung": {
+    "start_ab_abgeschlossenen_picks": 30,
+    "min_faelle_pro_gruppe": 5,
+    "benchmark": "SPY"
+  }
+}
