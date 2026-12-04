@@ -20,23 +20,38 @@ Die Pipeline liefert Daten und Einordnung, keine Kaufempfehlung. Die Entscheidun
 | Schritt | Wer | Inhalt |
 | --- | --- | --- |
 | 0 Buchung | Skript | `tools/buchen.py` bucht alle offenen Picks, `tools/bilanz.py` liefert die Bilanz |
-| 1 Pool | Skript | Sektor-ETF-Stärke (5 und 60 Tage), Pool A etablierte Stärke, Pool B Wendepunkt, dazu EPS-Revision; ca. 20 Titel |
+| 1 Pool | Skript | Sektor-ETF-Stärke relativ zu SPY (`pool.rs_kurz_tage`, `pool.rs_lang_tage`); Pool A etablierte Stärke, Pool B Wendepunkt; je Sektor die `pool.titel_pro_sektor` größten Werte aus `config/universum.csv` |
 | 2 Earnings | Claude + Skript | unter `earnings.hart_ausschliessen_unter_tagen` raus, sonst Hinweis im Fenster |
 | 3 Technik | Skript | alle Kriterien aus `technik` (MACD über Signal, Histogramm und RSI steigend, Kurs ≥ SMA20, Trendlinie) |
 | 4 Setup | Skript | Einstiegszone (Limit), Ziel aus 250-Tage-Levels oder Measured Move, Stop, CRV, Hebel |
 | 5 Knock-out | Claude | Produkt eines Emittenten aus `produkt.emittenten`, Barriere und Spread prüfen |
 | 6 Sentiment | Claude | Bigdata.com, nur für die Finalisten |
-| 7 Report | Claude | Kandidaten, Beobachtungsliste, Rückschau mit SPY-Vergleich, Kontrolle |
+| 7 Report | Skript + Claude | `tools/report.py` schreibt Report und trägt Picks ein; Claude legt ihn als Doc an |
+
+Wie Claude die Schritte ausführt (Datenabruf, Abruflimit, Dateien), steht in [ROUTINE.md](ROUTINE.md).
+
+### Pool im Detail
+
+- **Pool A:** Sektoren mit relativer Stärke über `rs_lang_tage` > 0, die `sektoren_pool_a` stärksten.
+- **Pool B:** Sektoren mit relativer Stärke über `rs_lang_tage` ≤ 0, aber über `rs_kurz_tage` > 0, die
+  `sektoren_pool_b` stärksten nach kurzer Frist. Pool B muss zusätzlich über dem SMA20 schließen.
+- EPS-Revisionen und Kurszielanhebungen sind kein Filter, sondern Kontext im Report (Claude, `kontext.json`).
+- Das Universum (`config/universum.csv`) ist eine gepflegte Liste der größten Werte je Sektor, quartalsweise prüfen.
 
 Reihenfolge der Filter: billig vor teuer. Knock-out-Check vor Sentiment, damit kein Guthaben für nicht
 handelbare Titel verbraucht wird.
 
 ## 3. Trade-Setup
 
-- **Einstieg:** Limit am oberen Rand der Pullback-Zone, gültig `setup.einstieg_gueltig_handelstage` Handelstage
-  ab Pick-Datum. Nicht gefüllt = `nicht_ausgeloest`.
-- **Stop:** unter dem nächsten Support und mindestens `setup.stop_min_atr_unter_einstieg` ATR unter dem Einstieg.
-- **Ziel:** nächster Widerstand aus der 250-Tage-Level-Historie; ohne Widerstand Measured Move.
+- **Einstieg:** Pullback-Zone von Schlusskurs − `zone_unten_atr` ATR bis Schlusskurs − `zone_oben_atr` ATR.
+  Limit am oberen Rand, gültig `setup.einstieg_gueltig_handelstage` Handelstage ab Pick-Datum (erster Werktag
+  nach dem Stichtag). Nicht gefüllt = `nicht_ausgeloest`.
+- **Stop:** das Tiefere aus „nächster Support (höchstes Pivot-Tief der letzten `support_lookback_tage` unter dem
+  Einstieg) minus `stop_puffer_unter_support_atr` ATR“ und „Einstieg minus `stop_min_atr_unter_einstieg` ATR“.
+- **Ziel:** nächster Widerstand über dem aktuellen Kurs aus der Level-Historie (Pivot-Hochs der letzten
+  `level_lookback_tage`, gebündelt innerhalb `level_toleranz_atr` ATR). Zielzone = Level minus
+  `zielzone_breite_atr` ATR bis Level. Ohne Widerstand Measured Move: Hoch der letzten
+  `measured_move_lookback_tage` plus Spanne × `measured_move_faktor`.
 - **CRV** = (Ziel − Einstieg) / (Einstieg − Stop) am Einstieg, mindestens `setup.crv_min`.
 - **Hebel** = `max_verlust_pct` ÷ Stop-Abstand in %, gerundet ab, begrenzt auf `hebel_min`–`hebel_max`.
   ADX unter 20: höchstens `adx_unter_20_hebel_max`. ADX unter 20 und ATR % ab `adx_unter_20_und_atr_pct_ab`: kein Trade.
@@ -91,4 +106,5 @@ als Vorschlag, Flo bestätigt. Jede Rückschau zeigt die Bewegung von SPY im sel
 
 | Datum | Änderung | Grund |
 | --- | --- | --- |
+| 2026-12-04 | Phase 2/3: Pool, Zonen, Level und Measured Move konkret definiert; Skripte screening.py, report.py, kurse_import.py; ROUTINE.md | Umsetzung |
 | 2026-12-04 | Version 2.0-Entwurf: ein System statt zwei, Ergebnis-Log mit festen Buchungsregeln, Hebel aus Stop, CRV ≥ 2, Knock-out-Check für Trade Republic | Audit vom 04.12.2026 |

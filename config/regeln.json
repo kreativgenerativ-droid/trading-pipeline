@@ -2,41 +2,70 @@
   "version": "2.0-entwurf",
   "stand": "2026-12-04",
   "hinweis": "Alle Defaults hier. Aendern = diese Datei aendern + Eintrag in SPEC.md Abschnitt Changelog. Defaults max_verlust_pct und stop_buchung sind von Flo noch nicht ausdruecklich bestaetigt.",
-
   "universum": {
-    "indizes": ["S&P 500", "Nasdaq 100"],
-    "datei": "data/universum.csv"
+    "indizes": [
+      "S&P 500",
+      "Nasdaq 100"
+    ],
+    "datei": "config/universum.csv",
+    "hinweis": "Je Sektor die groessten Werte nach Marktkapitalisierung (Stand Dez. 2026, aus Wissen zusammengestellt). Quartalsweise pruefen.",
+    "benchmark": "SPY",
+    "sektor_etfs": {
+      "Information Technology": "XLK",
+      "Communication Services": "XLC",
+      "Consumer Discretionary": "XLY",
+      "Consumer Staples": "XLP",
+      "Energy": "XLE",
+      "Financials": "XLF",
+      "Health Care": "XLV",
+      "Industrials": "XLI",
+      "Materials": "XLB",
+      "Real Estate": "XLRE",
+      "Utilities": "XLU"
+    }
   },
-
   "ausgabe": {
     "max_kandidaten": 3,
     "beobachtungsliste_auffuellen_bis": 3,
     "max_kandidaten_pro_sektor": 1
   },
-
   "earnings": {
     "hart_ausschliessen_unter_tagen": 7,
     "hinweis_tage_von": 7,
     "hinweis_tage_bis": 28
   },
-
   "technik": {
     "macd_ueber_signal": true,
     "macd_hist_steigend_tage": 3,
     "rsi_steigend_tage": 3,
     "kurs_mindestens_sma20": true,
-    "trendlinie": {"pivot_fenster_tage": 2, "lookback_tage": 45, "punkte": 2},
+    "trendlinie": {
+      "pivot_fenster_tage": 2,
+      "lookback_tage": 45,
+      "punkte": 2
+    },
     "pool_b_muss_ueber_sma20_schliessen": true
   },
-
   "setup": {
     "einstieg": "limit_pullback_zone",
     "einstieg_gueltig_handelstage": 5,
-    "ziel_quelle": ["level_historie_250t", "measured_move"],
+    "ziel_quelle": [
+      "level_historie_250t",
+      "measured_move"
+    ],
     "stop_min_atr_unter_einstieg": 1.5,
-    "crv_min": 2.0
+    "crv_min": 2.0,
+    "zone_oben_atr": 0.5,
+    "zone_unten_atr": 1.0,
+    "stop_puffer_unter_support_atr": 0.25,
+    "support_lookback_tage": 100,
+    "level_lookback_tage": 250,
+    "level_pivot_fenster_tage": 2,
+    "level_toleranz_atr": 0.5,
+    "zielzone_breite_atr": 0.25,
+    "measured_move_lookback_tage": 45,
+    "measured_move_faktor": 0.5
   },
-
   "risiko": {
     "max_verlust_pct": 25,
     "hebel_formel": "max_verlust_pct / stop_abstand_pct",
@@ -46,19 +75,23 @@
     "adx_unter_20_und_atr_pct_ab": 3.0,
     "adx_unter_20_und_hohe_atr": "kein_trade"
   },
-
   "produkt": {
     "broker": "Trade Republic",
     "typ": "Knock-out Long (Turbo / Open End Turbo)",
-    "emittenten": ["HSBC", "Societe Generale", "Citi", "UBS"],
+    "emittenten": [
+      "HSBC",
+      "Societe Generale",
+      "Citi",
+      "UBS"
+    ],
     "emittenten_quelle": "kagels-trading.de, 31.10.2026 (Sekundaerquelle, beim ersten Trade in der App pruefen)",
     "barriere_min_atr_unter_stop": 1.0,
     "spread_max_pct": 1.5,
     "handelszeit_us_werte": "15:30-22:00 Berlin",
     "gebuehr_pro_order_eur": 1.0,
-    "stop_loss_order_verfuegbar": true
+    "stop_loss_order_verfuegbar": true,
+    "beispiel_einsatz_eur": 500
   },
-
   "buchung": {
     "stop": "intraday",
     "stop_bei_luecke": "eroeffnungskurs",
@@ -69,15 +102,39 @@
     "zeitstopp_handelstage": 20,
     "zeitstopp_kurs": "schlusskurs"
   },
-
   "lauf": {
     "zeitpunkt": "Montag 07:00 Europe/Berlin",
     "datenbasis": "letzter vollstaendiger Schlusskurs (Freitag)"
   },
-
   "auswertung": {
     "start_ab_abgeschlossenen_picks": 30,
     "min_faelle_pro_gruppe": 5,
     "benchmark": "SPY"
+  },
+  "pool": {
+    "rs_kurz_tage": 5,
+    "rs_lang_tage": 60,
+    "sektoren_pool_a": 2,
+    "sektoren_pool_b": 1,
+    "titel_pro_sektor": 8,
+    "pool_a": "relative Staerke 60 Tage zu SPY > 0, sortiert nach 60 Tagen",
+    "pool_b": "relative Staerke 60 Tage <= 0 und 5 Tage > 0, sortiert nach 5 Tagen",
+    "historie_handelstage": 260,
+    "min_kerzen": 120
+  },
+  "indikatoren": {
+    "rsi": 14,
+    "macd": [
+      12,
+      26,
+      9
+    ],
+    "atr": 14,
+    "adx": 14,
+    "sma": 20,
+    "bollinger": [
+      20,
+      2.0
+    ]
   }
 }
