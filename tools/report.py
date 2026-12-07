@@ -63,7 +63,7 @@ def pick_aus_kandidat(e: dict, datum: str, produkt: dict, test: bool, regeln: di
         "pick_id": f"{datum}-{e['ticker']}", "datum": datum, "quelle": "pipeline_v2", "zaehlt": not test,
         "ticker": e["ticker"], "name": e["name"], "sektor": e["sektor"], "pool": e["pool"],
         "einstieg": s["einstieg"], "ziel": s["ziel"], "stop": s["stop"],
-        "hebel_vorschlag": [s["hebel"], s["hebel"]], "crv": s["crv"],
+        "hebel_vorschlag": [s["hebel"], s["hebel"]], "crv": s["crv"], "stufe": e.get("stufe"), "punkte": e.get("punkte"),
         "indikatoren": {k: e["werte"][k] for k in ("rsi14", "adx14", "atr_pct", "bb_breite_pct", "atr_abstand_swing_tief")},
         "produkt": produkt or {"gefunden": False},
         "earnings": e.get("earnings"),
@@ -73,12 +73,14 @@ def pick_aus_kandidat(e: dict, datum: str, produkt: dict, test: bool, regeln: di
 
 def kandidat_block(e: dict, produkt: dict, sentiment: dict, kontext: dict, regeln: dict) -> list[str]:
     s, w = e["setup"], e["werte"]
-    z = [f"### {e['name']}, {e['ticker']} ({e['sektor']}, Pool {e['pool']})", ""]
+    stufe_text = {"A": "Stufe A (alle Kernkriterien)", "B": "Stufe B (solide, kleine Abstriche)",
+                  "C": "Stufe C (Auffüller, deutliche Abstriche)"}.get(e.get("stufe"), "")
+    z = [f"### {e['name']}, {e['ticker']} ({e['sektor']}, Pool {e['pool']}) · {stufe_text} · {de(e.get('punkte'), 1)} Punkte", ""]
     z.append("| Einstieg (Limit) | Ziel | Stop | CRV | Hebel | Verlust am Stop | Gewinn am Ziel |")
     z.append("| --- | --- | --- | --- | --- | --- | --- |")
     ex = s["beispiel_eur"]
     z.append(f"| {de(s['einstieg']['zone'][0])}–{de(s['einstieg']['zone'][1])} | {de(s['ziel'][0])}–{de(s['ziel'][1])} "
-             f"({'Widerstand' if s['ziel_quelle'] == 'level_historie' else 'Measured Move'}) | {de(s['stop'])} "
+             f"({'Widerstand' if s['ziel_quelle'].startswith('level_historie') else 'Measured Move'}{', gedeckelt' if s['ziel_quelle'].endswith('gedeckelt') else ''}) | {de(s['stop'])} "
              f"(−{de(s['risiko_pct'], 1)} %) | {de(s['crv'], 1)} | {s['hebel']}x | {de(ex['verlust_am_stop'])} € | {de(ex['gewinn_am_ziel'])} € |")
     z.append("")
     z.append(f"Beispiel mit {ex['einsatz']} € Einsatz, nach {regeln['produkt']['gebuehr_pro_order_eur']:.0f} € Gebühr je Order, "
@@ -95,6 +97,15 @@ def kandidat_block(e: dict, produkt: dict, sentiment: dict, kontext: dict, regel
                  f"(bei {s['hebel']}x etwa {de(s['knockout']['barriere_bei_hebel'])}). {hinweis}")
     z.append(f"- **Technik:** RSI {de(w['rsi14'], 1)}, ADX {de(w['adx14'], 1)}, ATR {de(w['atr_pct'], 1)} %, "
              f"Kurs {de(w['close'])} über SMA20 {de(w['sma20'])}, Trendlinie {w['trendlinie']['art']}")
+    fehlt = [k for k in e.get("fehlende_kriterien", [])]
+    if fehlt:
+        from screening import AUSLOESER
+        z.append(f"- **Abstriche:** {'; '.join(AUSLOESER.get(k, k) for k in fehlt)} – nicht erfüllt")
+    if s.get("huerden"):
+        z.append(f"- **Hürden vor dem Ziel:** {', '.join(de(x) for x in s['huerden'])}")
+    if s.get("woche_1sigma_pct") is not None:
+        z.append(f"- **Typische Wochenspanne (1 Sigma aus ATR):** ±{de(s['woche_1sigma_pct'], 1)} % im Basiswert, "
+                 f"mit {s['hebel']}x Hebel etwa ±{de(s['woche_1sigma_pct'] * s['hebel'], 0)} %")
     ea = e.get("earnings") or {}
     if ea.get("status") == "hinweis":
         z.append(f"- **Earnings:** {ea['termin']} (in {ea['tage']} Tagen), Position vorher schließen oder Hebel senken")
@@ -139,8 +150,8 @@ def kontrolle(scr: dict, regeln: dict, produkte: dict, sentiment: dict) -> list[
     for e in kand:
         s = e["setup"]
         probleme = []
-        if s["crv"] < regeln["setup"]["crv_min"]:
-            probleme.append("CRV unter Minimum")
+        if s["crv"] < regeln["stufen"][e["stufe"]]["crv_min"]:
+            probleme.append("CRV unter Minimum der Stufe")
         if not regeln["risiko"]["hebel_min"] <= s["hebel"] <= regeln["risiko"]["hebel_max"]:
             probleme.append("Hebel außerhalb der Grenzen")
         if s["risiko_pct"] * s["hebel"] > regeln["risiko"]["max_verlust_pct"] + 1e-9:
@@ -186,18 +197,22 @@ def report(stichtag: str, eintragen: bool, test: bool) -> Path:
          "Keine Kaufempfehlung, die Entscheidung liegt bei Flo.", ""]
     z += ["## Kandidaten", ""]
     if not scr["kandidaten"]:
-        z += ["Diese Woche erfüllt kein Titel alle Regeln. Die Kriterien werden nicht gelockert.", ""]
+        z += ["Kein Titel erreicht Stufe C (Technik mind. 3/5 und CRV mind. 1,2 ohne Sperre). Die Sperren bleiben.", ""]
+    else:
+        st = scr.get("stufen", {})
+        z += [f"Stufen: A = Technik ≥ 4/5 und CRV ≥ 2, B = Technik ≥ 3/5 und CRV ≥ 1,5, C = Auffüller (CRV ≥ 1,2). "
+              f"Diese Woche: {', '.join(f'{t} ({st.get(t)})' for t in scr['kandidaten'])}.", ""]
     for t in scr["kandidaten"]:
         z += kandidat_block(nach_ticker[t], produkte.get(t), sentiment.get(t), kontext.get(t), regeln)
 
     z += ["## Beobachtungsliste (nicht handelbar)", ""]
     if scr["beobachtung"]:
-        z += ["| Titel | Sektor | fehlender Auslöser | CRV heute |", "| --- | --- | --- | --- |"]
+        z += ["| Titel | Sektor | was fehlt | Technik | CRV heute | Punkte |", "| --- | --- | --- | --- | --- | --- |"]
         for t in scr["beobachtung"]:
             e = nach_ticker[t]
-            z.append(f"| {e['name']}, {t} | {e['sektor']} | {e['ausloeser']} | {de(e['setup']['crv'], 1)} |")
+            z.append(f"| {e['name']}, {t} | {e['sektor']} | {e['ausloeser']} | {e['erfuellt']}/5 | {de(e['setup']['crv'], 1)} | {de(e['punkte'], 1)} |")
     else:
-        z.append("Keine Titel mit nur einem fehlenden Auslöser.")
+        z.append("Keine weiteren ungesperrten Titel.")
     z.append("")
 
     if sek:
@@ -207,9 +222,9 @@ def report(stichtag: str, eintragen: bool, test: bool) -> Path:
             z.append(f"| {s['sektor']} | {s['etf']} | {de(s['rs_kurz'])} % | {de(s['rs_lang'])} % | {s.get('pool') or ''} |")
         z.append("")
 
-    z += ["## Alle geprüften Titel", "", "| Titel | Pool | Status | Kriterien | CRV | Grund |", "| --- | --- | --- | --- | --- | --- |"]
+    z += ["## Alle geprüften Titel", "", "| Titel | Pool | Status | Stufe | Punkte | Kriterien | CRV | Grund |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for e in scr["titel"]:
-        z.append(f"| {e['name']}, {e['ticker']} | {e['pool']} | {e['status']} | {e.get('erfuellt', '–')}/5 | "
+        z.append(f"| {e['name']}, {e['ticker']} | {e['pool']} | {e['status']} | {e.get('stufe') or '–'} | {de(e.get('punkte'), 1)} | {e.get('erfuellt', '–')}/5 | "
                  f"{de(e.get('setup', {}).get('crv'), 1)} | {'; '.join(e.get('gruende', [])) or e.get('grund', '')} |")
     z.append("")
 

@@ -61,12 +61,13 @@ def test_setup_hebel_und_crv():
     # gleichmaessiger Aufwaertstrend mit Widerstand weit oben
     closes = [100 + 0.3 * i for i in range(120)]
     bars = _bars(closes)
-    bars[30]["high"] = 160  # Level aus der Historie
+    ziel = round(closes[-1] + 5, 2)
+    bars[30]["high"] = ziel  # Level aus der Historie (Jahreshoch, 3 ATR ueber dem Einstieg)
     werte = {"close": closes[-1], "atr14": 2.0, "atr_pct": 2.0 / closes[-1] * 100, "adx14": 30}
     st = scr.setup(bars, werte, R)
     assert st["einstieg"]["zone"] == [round(closes[-1] - 2.0, 2), round(closes[-1] - 1.0, 2)]
     assert st["stop"] <= st["einstieg"]["zone"][1] - R["setup"]["stop_min_atr_unter_einstieg"] * 2.0
-    assert st["ziel_quelle"] == "level_historie" and st["ziel"][1] == 160
+    assert st["ziel_quelle"] == "level_historie" and st["ziel"][1] == ziel
     assert st["hebel"] == min(R["risiko"]["hebel_max"], int(R["risiko"]["max_verlust_pct"] // st["risiko_pct"]))
     assert st["knockout"]["barriere_bei_hebel"] < st["knockout"]["barriere_hoechstens"]
 
@@ -84,3 +85,54 @@ def test_earnings_regel():
     assert scr.earnings_pruefung("B", e, "2026-12-04", R)["status"] == "hinweis"
     assert scr.earnings_pruefung("C", e, "2026-12-04", R)["status"] == "keiner_im_fenster"
     assert scr.earnings_pruefung("D", e, "2026-12-04", R)["status"] == "unbekannt"
+
+
+def test_ziel_gedeckelt_und_stop_begrenzt():
+    closes = [100 + 0.3 * i for i in range(120)]
+    bars = _bars(closes)
+    bars[30]["high"] = 400  # weit entferntes Level -> Deckel bei ziel_max_atr_ueber_einstieg
+    werte = {"close": closes[-1], "atr14": 2.0, "atr_pct": 2.0 / closes[-1] * 100, "adx14": 30}
+    st = scr.setup(bars, werte, R)
+    e = st["einstieg"]["zone"][1]
+    assert st["ziel_quelle"].endswith("gedeckelt")
+    assert abs(st["ziel"][1] - (e + R["setup"]["ziel_max_atr_ueber_einstieg"] * 2.0)) < 0.02
+    assert e - st["stop"] <= R["setup"]["stop_max_atr_unter_einstieg"] * 2.0 + 0.01
+
+
+def test_kleines_level_knapp_ueber_kurs_ist_huerde_nicht_ziel():
+    closes = [100 + 0.3 * i for i in range(120)]
+    bars = _bars(closes)
+    c = closes[-1]
+    bars[60]["high"] = c + 0.5  # einmal beruehrt, 0,25 ATR ueber Kurs -> nur Huerde
+    bars[30]["high"] = c + 6
+    werte = {"close": c, "atr14": 2.0, "atr_pct": 2.0 / c * 100, "adx14": 30}
+    st = scr.setup(bars, werte, R)
+    assert st["ziel"][1] == round(c + 6, 2)
+    assert round(c + 0.5, 2) in st["huerden"]
+
+
+def test_auswahl_mindestens_drei_mit_stufe_c(monkeypatch):
+    """A/B liefern nur einen Titel -> mit Stufe C auf min_kandidaten auffuellen; gesperrte Titel nie."""
+    faelle = {"T0": (5, 2.5, "X"), "T1": (3, 1.3, "Y"), "T2": (3, 1.25, "Z"), "T3": (2, 3.0, "W"), "T4": (3, 1.1, "V")}
+    bars = _bars([100 + 0.3 * i for i in range(130)])
+    keys = ["macd_ueber_signal", "kurs_ueber_sma20", "macd_hist_steigend", "rsi_steigend", "trendlinie"]
+    aktuell = {}
+    orig_bis = scr.bis_stichtag
+
+    def bis(b, st, _it=iter(faelle)):
+        aktuell["t"] = next(_it)
+        return orig_bis(b, st)
+
+    def technik(b, r, p):
+        n = faelle[aktuell["t"]][0]
+        return {"kriterien": {k: i < n for i, k in enumerate(keys)}, "erfuellt": n,
+                "werte": {"close": 100, "rsi14": 55, "adx14": 25, "plus_di": 20, "minus_di": 10, "atr14": 2, "atr_pct": 2}}
+
+    monkeypatch.setattr(scr, "lade_kurse", lambda t: bars)
+    monkeypatch.setattr(scr, "bis_stichtag", bis)
+    monkeypatch.setattr(scr, "technik", technik)
+    monkeypatch.setattr(scr, "setup", lambda b, w, r: {"crv": faelle[aktuell["t"]][1], "kein_trade": None})
+    pool = [{"ticker": t, "name": t, "sektor": f[2], "pool": "A"} for t, f in faelle.items()]
+    erg = scr.titel(R, bars[-1]["datum"], pool, {})
+    assert erg["kandidaten"] == ["T0", "T1", "T2"]
+    assert erg["stufen"] == {"T0": "A", "T1": "C", "T2": "C"}
