@@ -126,8 +126,10 @@ def trendlinie(close: list[float], fenster: int, lookback: int) -> dict:
     return {"art": "keine", "wert": None, "ok": False}
 
 
-def level_historie(bars: list[dict], atr_wert: float, s: dict) -> list[float]:
-    """Widerstaende: Pivot-Hochs der letzten level_lookback_tage, innerhalb level_toleranz_atr gebuendelt."""
+def level_historie(bars: list[dict], atr_wert: float, s: dict, alle: bool = False) -> list[float]:
+    """Widerstaende: Pivot-Hochs der letzten level_lookback_tage, innerhalb level_toleranz_atr gebuendelt.
+    Signifikant ist ein Level mit mind. level_min_beruehrungen Pivot-Hochs oder das 250-Tage-Hoch.
+    alle=True liefert auch die einfachen Level (fuer Huerden-Hinweise)."""
     teil = bars[-s["level_lookback_tage"]:]
     hochs = [teil[i]["high"] for i in ind.pivots([b["high"] for b in teil], s["level_pivot_fenster_tage"], "hoch")]
     level: list[list[float]] = []
@@ -136,7 +138,19 @@ def level_historie(bars: list[dict], atr_wert: float, s: dict) -> list[float]:
             level[-1].append(h)
         else:
             level.append([h])
-    return [max(g) for g in level]
+    jahreshoch = max(b["high"] for b in teil)
+    if alle:
+        return sorted({max(g) for g in level} | {jahreshoch})
+    sig = {max(g) for g in level if len(g) >= s.get("level_min_beruehrungen", 1)}
+    sig.add(jahreshoch)
+    return sorted(sig)
+
+
+def _steigt(werte, tage: int, art: str | None) -> bool:
+    """lueckenlos (Default) oder netto: heute hoeher als vor `tage` Tagen."""
+    if art == "netto":
+        return len(werte) > tage and werte[-1] is not None and werte[-1 - tage] is not None and werte[-1] > werte[-1 - tage]
+    return ind.steigend(werte, tage)
 
 
 def technik(bars: list[dict], regeln: dict, pool: str) -> dict:
@@ -154,8 +168,8 @@ def technik(bars: list[dict], regeln: dict, pool: str) -> dict:
 
     krit = {
         "macd_ueber_signal": linie[-1] is not None and sig[-1] is not None and linie[-1] > sig[-1],
-        "macd_hist_steigend": ind.steigend(hist, t["macd_hist_steigend_tage"]),
-        "rsi_steigend": ind.steigend(rsi, t["rsi_steigend_tage"]),
+        "macd_hist_steigend": _steigt(hist, t["macd_hist_steigend_tage"], t.get("macd_hist_steigend_art")),
+        "rsi_steigend": _steigt(rsi, t["rsi_steigend_tage"], t.get("rsi_steigend_art")),
         "kurs_ueber_sma20": sma20[-1] is not None and (c[-1] > sma20[-1] if pool == "B" and t["pool_b_muss_ueber_sma20_schliessen"] else c[-1] >= sma20[-1]),
         "trendlinie": tl["ok"],
     }
@@ -186,22 +200,29 @@ def setup(bars: list[dict], werte: dict, regeln: dict) -> dict:
     tiefs = [teil[i]["low"] for i in ind.pivots([b["low"] for b in teil], s["level_pivot_fenster_tage"], "tief")]
     supports = [x for x in tiefs if x < einstieg]
     support = max(supports) if supports else None
-    stop_kandidaten = [einstieg - s["stop_min_atr_unter_einstieg"] * a]
+    stop_min = einstieg - s["stop_min_atr_unter_einstieg"] * a
+    stop_max = einstieg - s.get("stop_max_atr_unter_einstieg", 99) * a
+    stop = stop_min
     if support is not None:
-        stop_kandidaten.append(support - s["stop_puffer_unter_support_atr"] * a)
-    stop = round(min(stop_kandidaten), 2)
+        stop = max(min(stop_min, support - s["stop_puffer_unter_support_atr"] * a), stop_max)
+    stop = round(stop, 2)
 
-    # Ziel: naechster Widerstand ueber dem Einstieg, sonst Measured Move
-    # Nur Widerstaende ueber dem aktuellen Kurs; ein Level zwischen Einstieg und Kurs ist schon ueberwunden
-    level = [x for x in level_historie(bars, a, s) if x > max(c, einstieg + s["zielzone_breite_atr"] * a)]
+    # Ziel: naechster signifikanter Widerstand mind. ziel_min_atr_ueber_kurs ueber dem Kurs, sonst Measured Move.
+    # Kleinere Level dazwischen sind Huerden (Hinweis), kein Ziel. Ziel hoechstens ziel_max_atr_ueber_einstieg.
+    min_ziel = max(c + s.get("ziel_min_atr_ueber_kurs", 0) * a, einstieg + s["zielzone_breite_atr"] * a)
+    level = [x for x in level_historie(bars, a, s) if x > min_ziel]
     if level:
         oben = min(level)
         quelle = "level_historie"
     else:
         mm = bars[-s["measured_move_lookback_tage"]:]
         hoch, tief = max(b["high"] for b in mm), min(b["low"] for b in mm)
-        oben = hoch + (hoch - tief) * s["measured_move_faktor"]
+        oben = max(hoch + (hoch - tief) * s["measured_move_faktor"], min_ziel)
         quelle = "measured_move"
+    deckel = einstieg + s.get("ziel_max_atr_ueber_einstieg", 99) * a
+    if oben > deckel:
+        oben, quelle = deckel, quelle + "_gedeckelt"
+    huerden = [r2(x) for x in level_historie(bars, a, s, alle=True) if c < x < oben - s["zielzone_breite_atr"] * a]
     ziel = [round(oben - s["zielzone_breite_atr"] * a, 2), round(oben, 2)]
 
     risiko_pct = (einstieg - stop) / einstieg * 100
@@ -227,7 +248,8 @@ def setup(bars: list[dict], werte: dict, regeln: dict) -> dict:
     einsatz, geb = p["beispiel_einsatz_eur"], p["gebuehr_pro_order_eur"]
     return {
         "einstieg": {"typ": "limit", "zone": zone},
-        "ziel": ziel, "ziel_quelle": quelle, "stop": stop, "support": r2(support),
+        "ziel": ziel, "ziel_quelle": quelle, "huerden": huerden[:3],
+        "woche_1sigma_pct": r2(a * math.sqrt(5) / c * 100), "stop": stop, "support": r2(support),
         "risiko_pct": r2(risiko_pct), "chance_pct": r2(chance_pct), "crv": r2(crv),
         "hebel": hebel, "kein_trade": kein_trade, "hinweise": hinweise,
         "knockout": {"barriere_hoechstens": barriere_max, "barriere_bei_hebel": barriere_typisch},
@@ -257,10 +279,27 @@ def earnings_pruefung(ticker: str, earnings: dict, stichtag: str, regeln: dict) 
     return {"termin": termin, "tage": tage, "status": status}
 
 
+def punkte(tech: dict, st: dict, ea: dict, pool: str, regeln: dict) -> float:
+    p, w = regeln["punkte"], tech["werte"]
+    x = p["je_technik_kriterium"] * tech["erfuellt"] + p["crv_faktor"] * min(st["crv"], p["crv_deckel"])
+    if w["adx14"] is not None:
+        if w["adx14"] >= 25 and (w["plus_di"] or 0) > (w["minus_di"] or 0):
+            x += p["adx_ab_25_und_di_positiv"]
+        elif w["adx14"] < 20:
+            x += p["adx_unter_20"]
+    if pool == "A":
+        x += p["pool_a"]
+    if w["rsi14"] is not None and w["rsi14"] > 70:
+        x += p["rsi_ueber_70"]
+    if ea["status"] == "hinweis":
+        x += p["earnings_hinweis"]
+    return round(x, 2)
+
+
 AUSLOESER = {
     "macd_ueber_signal": "MACD kreuzt über die Signallinie",
-    "macd_hist_steigend": "MACD-Histogramm steigt 3 Tage in Folge",
-    "rsi_steigend": "RSI steigt 3 Tage in Folge",
+    "macd_hist_steigend": "MACD-Histogramm höher als vor 3 Tagen",
+    "rsi_steigend": "RSI höher als vor 3 Tagen",
     "kurs_ueber_sma20": "Kurs schließt über SMA20",
     "trendlinie": "Kurs schließt über der Trendlinie",
 }
@@ -279,42 +318,61 @@ def titel(regeln: dict, stichtag: str, pool_titel: list[dict], earnings: dict) -
         st = setup(bars, tech["werte"], regeln)
         ea = earnings_pruefung(t["ticker"], earnings, stichtag, regeln)
         fehlend = [k for k, v in tech["kriterien"].items() if not v]
-        gruende = [AUSLOESER[k] + " (fehlt)" for k in fehlend]
+        sperren = []  # harte Ausschluesse (Sicherheit), unabhaengig von der Stufe
         if ea["status"] == "ausschluss":
-            gruende.append(f"Earnings am {ea['termin']} (in {ea['tage']} Tagen)")
-        if st["crv"] is None or st["crv"] < regeln["setup"]["crv_min"]:
-            gruende.append(f"CRV {st['crv']} unter {regeln['setup']['crv_min']}")
+            sperren.append(f"Earnings am {ea['termin']} (in {ea['tage']} Tagen)")
         if st["kein_trade"]:
-            gruende.append(st["kein_trade"])
-        status = "kandidat" if not gruende else "abgelehnt"
-        ergebnisse.append({**eintrag, "status": status, "gruende": gruende, "fehlende_kriterien": fehlend,
-                           "earnings": ea, **tech, "setup": st})
+            sperren.append(st["kein_trade"])
+        tk = regeln["technik"]
+        if not any(tech["kriterien"][k] for k in tk["pflicht_eines_von"]):
+            sperren.append("weder MACD über Signal noch Kurs über SMA20")
+        if tech["werte"]["rsi14"] is not None and tech["werte"]["rsi14"] > tk["rsi_max"]:
+            sperren.append(f"RSI {tech['werte']['rsi14']} über {tk['rsi_max']} (überhitzt)")
+        stufe = None
+        if not sperren:
+            for name in ("A", "B", "C"):
+                g = regeln["stufen"][name]
+                if tech["erfuellt"] >= g["technik_min"] and st["crv"] >= g["crv_min"]:
+                    stufe = name
+                    break
+        gruende = sperren + [AUSLOESER[k] + " (fehlt)" for k in fehlend]
+        if not sperren and stufe is None:
+            gruende.append(f"CRV {st['crv']} / Technik {tech['erfuellt']}/5 unter Stufe C")
+        ergebnisse.append({**eintrag, "status": "geprueft", "stufe": stufe, "gesperrt": bool(sperren),
+                           "punkte": punkte(tech, st, ea, t["pool"], regeln), "gruende": gruende,
+                           "fehlende_kriterien": fehlend, "earnings": ea, **tech, "setup": st})
 
-    # Kandidaten nach CRV, hoechstens einer je Sektor
-    kandidaten, sektoren_belegt = [], set()
-    for e in sorted([e for e in ergebnisse if e["status"] == "kandidat"], key=lambda e: -e["setup"]["crv"]):
-        if len(kandidaten) >= aus["max_kandidaten"]:
-            e["status"] = "reserve"
-            continue
-        if e["sektor"] in sektoren_belegt and len([k for k in kandidaten if k["sektor"] == e["sektor"]]) >= aus["max_kandidaten_pro_sektor"]:
-            e["status"] = "reserve"
-            e["gruende"] = [f"Sektor {e['sektor']} schon belegt"]
-            continue
-        kandidaten.append(e)
-        sektoren_belegt.add(e["sektor"])
+    # Auswahl: Stufe A, dann B (bis max_kandidaten); C nur auffuellen bis min_kandidaten. Je Sektor hoechstens n.
+    kandidaten: list[dict] = []
 
-    # Beobachtungsliste: genau ein fehlender Ausloeser, sonst alles erfuellt
-    beobachtung = []
-    if len(kandidaten) < aus["beobachtungsliste_auffuellen_bis"]:
-        nahe = [e for e in ergebnisse if e["status"] in ("abgelehnt", "reserve") and len(e.get("gruende", [])) == 1]
-        nahe.sort(key=lambda e: (-(e["setup"]["crv"] or 0)))
-        for e in nahe[: aus["beobachtungsliste_auffuellen_bis"] - len(kandidaten)]:
-            e["status"] = "beobachtung"
-            e["ausloeser"] = e["gruende"][0].replace(" (fehlt)", "")
-            beobachtung.append(e)
+    def nimm(pool_, bis):
+        for e in sorted(pool_, key=lambda e: -e["punkte"]):
+            if len(kandidaten) >= bis:
+                return
+            if sum(k["sektor"] == e["sektor"] for k in kandidaten) >= aus["max_kandidaten_pro_sektor"]:
+                e["gruende"] = e["gruende"] + [f"Sektor {e['sektor']} schon {aus['max_kandidaten_pro_sektor']}x belegt"]
+                continue
+            e["status"] = "kandidat"
+            kandidaten.append(e)
+
+    nimm([e for e in ergebnisse if e.get("stufe") in ("A", "B")], aus["max_kandidaten"])
+    if len(kandidaten) < aus["min_kandidaten"]:
+        nimm([e for e in ergebnisse if e.get("stufe") == "C"], aus["min_kandidaten"])
+
+    # Beobachtung: beste uebrige ungesperrte Titel nach Punkten
+    rest = sorted([e for e in ergebnisse if e["status"] == "geprueft" and not e["gesperrt"]], key=lambda e: -e["punkte"])
+    beobachtung = rest[: aus["beobachtungsliste"]]
+    for e in beobachtung:
+        e["status"] = "beobachtung"
+        e["ausloeser"] = "; ".join(g.replace(" (fehlt)", "") for g in e["gruende"][:2]) or "Einstiegszone abwarten"
+    for e in ergebnisse:
+        if e["status"] == "geprueft":
+            e["status"] = "abgelehnt"
+    kandidaten.sort(key=lambda e: ("ABC".index(e["stufe"]), -e["punkte"]))
 
     return {"stichtag": stichtag, "regeln_version": regeln["version"],
             "kandidaten": [e["ticker"] for e in kandidaten],
+            "stufen": {e["ticker"]: e["stufe"] for e in kandidaten},
             "beobachtung": [e["ticker"] for e in beobachtung],
             "titel": ergebnisse}
 
@@ -355,7 +413,7 @@ def main() -> None:
     (ordner / "screening.json").write_text(json.dumps(erg, ensure_ascii=False, indent=1), encoding="utf-8")
     for e in erg["titel"]:
         crv = e.get("setup", {}).get("crv")
-        print(f"{e['ticker']:6} {e['status']:12} krit={e.get('erfuellt')} crv={crv} {'; '.join(e.get('gruende', []) or [e.get('grund', '')])}")
+        print(f"{e['ticker']:6} {e['status']:12} stufe={e.get('stufe')} pkt={e.get('punkte')} krit={e.get('erfuellt')} crv={crv} {'; '.join(e.get('gruende', []) or [e.get('grund', '')])}")
     print(f"Kandidaten: {erg['kandidaten']}  Beobachtung: {erg['beobachtung']}")
 
 

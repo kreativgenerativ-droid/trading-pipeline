@@ -2,7 +2,7 @@
 
 Diese Datei ist die Arbeitsanweisung für die wöchentliche Aufgabe (Montag 07:00 Berlin). Alles, was rechnet,
 machen die Skripte. Claude holt Daten über die Werkzeuge, prüft Handelbarkeit und Sentiment und schreibt den Report.
-Regeln stehen nur in `config/regeln.json`, die Logik in `SPEC.md`. Kriterien werden nie gelockert.
+Regeln stehen nur in `config/regeln.json`, die Logik in `SPEC.md`. Sperren (Earnings, Hebel/ADX, RSI über 75, weder MACD noch SMA20) werden nie gelockert; Ziel sind mindestens 3 Kandidaten über die Stufen A/B/C (SPEC.md).
 Keine Kaufempfehlung: Der Report liefert Daten und Einordnung, Flo entscheidet.
 
 ## 0. Arbeitsordner

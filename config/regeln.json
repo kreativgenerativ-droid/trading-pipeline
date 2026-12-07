@@ -1,6 +1,6 @@
 {
-  "version": "2.0-entwurf",
-  "stand": "2026-12-04",
+  "version": "2.1-entwurf",
+  "stand": "2026-12-07",
   "hinweis": "Alle Defaults hier. Aendern = diese Datei aendern + Eintrag in SPEC.md Abschnitt Changelog. Defaults max_verlust_pct und stop_buchung sind von Flo noch nicht ausdruecklich bestaetigt.",
   "universum": {
     "indizes": [
@@ -25,9 +25,11 @@
     }
   },
   "ausgabe": {
-    "max_kandidaten": 3,
-    "beobachtungsliste_auffuellen_bis": 3,
-    "max_kandidaten_pro_sektor": 1
+    "min_kandidaten": 3,
+    "max_kandidaten": 5,
+    "max_kandidaten_pro_sektor": 2,
+    "beobachtungsliste": 3,
+    "hinweis": "Mindestens 3 Kandidaten je Lauf: Stufe A vor B vor C, innerhalb der Stufe nach Punkten. Stufe C nur zum Auffuellen bis min_kandidaten."
   },
   "earnings": {
     "hart_ausschliessen_unter_tagen": 7,
@@ -44,7 +46,16 @@
       "lookback_tage": 45,
       "punkte": 2
     },
-    "pool_b_muss_ueber_sma20_schliessen": true
+    "pool_b_muss_ueber_sma20_schliessen": true,
+    "rsi_steigend_art": "netto",
+    "macd_hist_steigend_art": "netto",
+    "mindestens_erfuellt": 3,
+    "pflicht_eines_von": [
+      "macd_ueber_signal",
+      "kurs_ueber_sma20"
+    ],
+    "rsi_max": 75,
+    "hinweis_netto": "netto = Wert heute hoeher als vor x Tagen (statt x Tage lueckenlos steigend)"
   },
   "setup": {
     "einstieg": "limit_pullback_zone",
@@ -54,17 +65,20 @@
       "measured_move"
     ],
     "stop_min_atr_unter_einstieg": 1.5,
-    "crv_min": 2.0,
     "zone_oben_atr": 0.5,
     "zone_unten_atr": 1.0,
     "stop_puffer_unter_support_atr": 0.25,
     "support_lookback_tage": 100,
     "level_lookback_tage": 250,
-    "level_pivot_fenster_tage": 2,
+    "level_pivot_fenster_tage": 5,
     "level_toleranz_atr": 0.5,
     "zielzone_breite_atr": 0.25,
     "measured_move_lookback_tage": 45,
-    "measured_move_faktor": 0.5
+    "measured_move_faktor": 0.5,
+    "level_min_beruehrungen": 2,
+    "ziel_min_atr_ueber_kurs": 1.0,
+    "ziel_max_atr_ueber_einstieg": 4.0,
+    "stop_max_atr_unter_einstieg": 2.5
   },
   "risiko": {
     "max_verlust_pct": 25,
@@ -114,10 +128,10 @@
   "pool": {
     "rs_kurz_tage": 5,
     "rs_lang_tage": 60,
-    "sektoren_pool_a": 2,
+    "sektoren_pool_a": 3,
     "sektoren_pool_b": 1,
     "titel_pro_sektor": 8,
-    "pool_a": "relative Staerke 60 Tage zu SPY > 0, sortiert nach 60 Tagen",
+    "pool_a": "relative Staerke 60 Tage zu SPY > 0, sortiert nach 60 Tagen (3 Sektoren)",
     "pool_b": "relative Staerke 60 Tage <= 0 und 5 Tage > 0, sortiert nach 5 Tagen",
     "historie_handelstage": 260,
     "min_kerzen": 120
@@ -136,5 +150,30 @@
       20,
       2.0
     ]
+  },
+  "stufen": {
+    "A": {
+      "technik_min": 4,
+      "crv_min": 2.0
+    },
+    "B": {
+      "technik_min": 3,
+      "crv_min": 1.5
+    },
+    "C": {
+      "technik_min": 3,
+      "crv_min": 1.2
+    },
+    "hinweis": "C = Auffueller mit Abstrichen, nur wenn A+B weniger als min_kandidaten liefern. CRV unter 1.2 nie."
+  },
+  "punkte": {
+    "je_technik_kriterium": 1.0,
+    "crv_faktor": 1.0,
+    "crv_deckel": 4.0,
+    "adx_ab_25_und_di_positiv": 1.0,
+    "adx_unter_20": -1.0,
+    "pool_a": 0.5,
+    "rsi_ueber_70": -1.0,
+    "earnings_hinweis": -0.5
   }
 }
