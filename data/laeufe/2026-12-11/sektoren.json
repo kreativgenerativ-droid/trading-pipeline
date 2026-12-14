@@ -1,0 +1,326 @@
+{
+ "stichtag": "2026-12-11",
+ "sektoren": [
+  {
+   "sektor": "Information Technology",
+   "etf": "XLK",
+   "rs_kurz": 0.18,
+   "rs_lang": -9.5,
+   "pool": "B"
+  },
+  {
+   "sektor": "Communication Services",
+   "etf": "XLC",
+   "rs_kurz": 5.86,
+   "rs_lang": 6.3,
+   "pool": null
+  },
+  {
+   "sektor": "Consumer Discretionary",
+   "etf": "XLY",
+   "rs_kurz": -0.77,
+   "rs_lang": 11.0,
+   "pool": null
+  },
+  {
+   "sektor": "Consumer Staples",
+   "etf": "XLP",
+   "rs_kurz": -0.48,
+   "rs_lang": 14.45,
+   "pool": "A"
+  },
+  {
+   "sektor": "Energy",
+   "etf": "XLE",
+   "rs_kurz": -3.37,
+   "rs_lang": -1.26,
+   "pool": null
+  },
+  {
+   "sektor": "Financials",
+   "etf": "XLF",
+   "rs_kurz": -0.66,
+   "rs_lang": 4.71,
+   "pool": null
+  },
+  {
+   "sektor": "Health Care",
+   "etf": "XLV",
+   "rs_kurz": -0.06,
+   "rs_lang": 13.82,
+   "pool": "A"
+  },
+  {
+   "sektor": "Industrials",
+   "etf": "XLI",
+   "rs_kurz": -1.04,
+   "rs_lang": 4.27,
+   "pool": null
+  },
+  {
+   "sektor": "Materials",
+   "etf": "XLB",
+   "rs_kurz": -2.06,
+   "rs_lang": 5.84,
+   "pool": null
+  },
+  {
+   "sektor": "Real Estate",
+   "etf": "XLRE",
+   "rs_kurz": 1.35,
+   "rs_lang": 8.98,
+   "pool": null
+  },
+  {
+   "sektor": "Utilities",
+   "etf": "XLU",
+   "rs_kurz": -2.72,
+   "rs_lang": 7.8,
+   "pool": null
+  }
+ ],
+ "pool_titel": [
+  {
+   "ticker": "WMT",
+   "name": "Walmart",
+   "sektor": "Consumer Staples",
+   "pool": "A"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco",
+   "sektor": "Consumer Staples",
+   "pool": "A"
+  },
+  {
+   "ticker": "PG",
+   "name": "Procter & Gamble",
+   "sektor": "Consumer Staples",
+   "pool": "A"
+  },
+  {
+   "ticker": "KO",
+   "name": "Coca-Cola",
+   "sektor": "Consumer Staples",
+   "pool": "A"
+  },
+  {
+   "ticker": "PM",
+   "name": "Philip Morris International",
+   "sektor": "Consumer Staples",
+   "pool": "A"
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo",
+   "sektor": "Consumer Staples",
+   "pool": "A"
+  },
+  {
+   "ticker": "MO",
+   "name": "Altria",
+   "sektor": "Consumer Staples",
+   "pool": "A"
+  },
+  {
+   "ticker": "MDLZ",
+   "name": "Mondelez",
+   "sektor": "Consumer Staples",
+   "pool": "A"
+  },
+  {
+   "ticker": "LLY",
+   "name": "Eli Lilly",
+   "sektor": "Health Care",
+   "pool": "A"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "sektor": "Health Care",
+   "pool": "A"
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie",
+   "sektor": "Health Care",
+   "pool": "A"
+  },
+  {
+   "ticker": "UNH",
+   "name": "UnitedHealth Group",
+   "sektor": "Health Care",
+   "pool": "A"
+  },
+  {
+   "ticker": "MRK",
+   "name": "Merck & Co.",
+   "sektor": "Health Care",
+   "pool": "A"
+  },
+  {
+   "ticker": "ABT",
+   "name": "Abbott Laboratories",
+   "sektor": "Health Care",
+   "pool": "A"
+  },
+  {
+   "ticker": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "sektor": "Health Care",
+   "pool": "A"
+  },
+  {
+   "ticker": "ISRG",
+   "name": "Intuitive Surgical",
+   "sektor": "Health Care",
+   "pool": "A"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA",
+   "sektor": "Information Technology",
+   "pool": "B"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple",
+   "sektor": "Information Technology",
+   "pool": "B"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft",
+   "sektor": "Information Technology",
+   "pool": "B"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom",
+   "sektor": "Information Technology",
+   "pool": "B"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle",
+   "sektor": "Information Technology",
+   "pool": "B"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices",
+   "sektor": "Information Technology",
+   "pool": "B"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology",
+   "sektor": "Information Technology",
+   "pool": "B"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems",
+   "sektor": "Information Technology",
+   "pool": "B"
+  }
+ ],
+ "abrufplan": [
+  {
+   "symbol": "WMT",
+   "outputsize": 8
+  },
+  {
+   "symbol": "COST",
+   "outputsize": 8
+  },
+  {
+   "symbol": "PG",
+   "outputsize": 8
+  },
+  {
+   "symbol": "KO",
+   "outputsize": 8
+  },
+  {
+   "symbol": "PM",
+   "outputsize": 8
+  },
+  {
+   "symbol": "PEP",
+   "outputsize": 8
+  },
+  {
+   "symbol": "MO",
+   "outputsize": 8
+  },
+  {
+   "symbol": "MDLZ",
+   "outputsize": 8
+  },
+  {
+   "symbol": "LLY",
+   "outputsize": 8
+  },
+  {
+   "symbol": "JNJ",
+   "outputsize": 8
+  },
+  {
+   "symbol": "ABBV",
+   "outputsize": 8
+  },
+  {
+   "symbol": "UNH",
+   "outputsize": 8
+  },
+  {
+   "symbol": "MRK",
+   "outputsize": 8
+  },
+  {
+   "symbol": "ABT",
+   "outputsize": 8
+  },
+  {
+   "symbol": "TMO",
+   "outputsize": 8
+  },
+  {
+   "symbol": "ISRG",
+   "outputsize": 8
+  },
+  {
+   "symbol": "NVDA",
+   "outputsize": 8
+  },
+  {
+   "symbol": "AAPL",
+   "outputsize": 8
+  },
+  {
+   "symbol": "MSFT",
+   "outputsize": 8
+  },
+  {
+   "symbol": "AVGO",
+   "outputsize": 8
+  },
+  {
+   "symbol": "ORCL",
+   "outputsize": 8
+  },
+  {
+   "symbol": "AMD",
+   "outputsize": 8
+  },
+  {
+   "symbol": "MU",
+   "outputsize": 8
+  },
+  {
+   "symbol": "CSCO",
+   "outputsize": 8
+  }
+ ]
+}

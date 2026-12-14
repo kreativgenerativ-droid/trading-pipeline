@@ -1,0 +1,2068 @@
+{
+ "stichtag": "2026-12-11",
+ "regeln_version": "2.0-entwurf",
+ "kandidaten": [],
+ "beobachtung": [],
+ "titel": [
+  {
+   "ticker": "WMT",
+   "name": "Walmart",
+   "sektor": "Consumer Staples",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "CRV 1.18 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": true
+   },
+   "erfuellt": 1,
+   "werte": {
+    "close": 124.17,
+    "sma20": 127.81,
+    "rsi14": 44.81,
+    "macd": 0.55,
+    "macd_signal": 1.53,
+    "macd_hist": -0.98,
+    "atr14": 2.68,
+    "atr_pct": 2.16,
+    "adx14": 21.52,
+    "plus_di": 23.58,
+    "minus_di": 25.06,
+    "bb_breite_pct": 7.54,
+    "trendlinie": {
+     "art": "ausbruch_fallend",
+     "wert": 120.39,
+     "ok": true
+    },
+    "atr_abstand_swing_tief": -0.58
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      121.49,
+      122.83
+     ]
+    },
+    "ziel": [
+     129.18,
+     129.85
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 117.44,
+    "support": 118.11,
+    "risiko_pct": 4.39,
+    "chance_pct": 5.17,
+    "crv": 1.18,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 114.76,
+     "barriere_bei_hebel": 98.26
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 127.24,
+     "verlust_am_stop": -111.7,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco",
+   "sektor": "Consumer Staples",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.59 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 1048.88,
+    "sma20": 1091.16,
+    "rsi14": 41.88,
+    "macd": 8.27,
+    "macd_signal": 16.73,
+    "macd_hist": -8.46,
+    "atr14": 18.94,
+    "atr_pct": 1.81,
+    "adx14": 31.32,
+    "plus_di": 26.7,
+    "minus_di": 31.05,
+    "bb_breite_pct": 5.48,
+    "trendlinie": {
+     "art": "keine",
+     "wert": null,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -1.49
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      1029.94,
+      1039.41
+     ]
+    },
+    "ziel": [
+     1076.82,
+     1081.55
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 975.59,
+    "support": 980.32,
+    "risiko_pct": 6.14,
+    "chance_pct": 3.6,
+    "crv": 0.59,
+    "hebel": 4,
+    "kein_trade": null,
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 956.65,
+     "barriere_bei_hebel": 779.56
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 69.98,
+     "verlust_am_stop": -124.8,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "PG",
+   "name": "Procter & Gamble",
+   "sektor": "Consumer Staples",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.54 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": true,
+    "trendlinie": false
+   },
+   "erfuellt": 1,
+   "werte": {
+    "close": 173.059998,
+    "sma20": 172.89,
+    "rsi14": 56.79,
+    "macd": 3.01,
+    "macd_signal": 3.49,
+    "macd_hist": -0.48,
+    "atr14": 2.69,
+    "atr_pct": 1.55,
+    "adx14": 30.98,
+    "plus_di": 30.62,
+    "minus_di": 22.79,
+    "bb_breite_pct": 5.9,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 176.79,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": 0.39
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      170.37,
+      171.71
+     ]
+    },
+    "ziel": [
+     173.89,
+     174.56
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 167.68,
+    "support": 170.94,
+    "risiko_pct": 2.35,
+    "chance_pct": 1.27,
+    "crv": 0.54,
+    "hebel": 10,
+    "kein_trade": null,
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 164.99,
+     "barriere_bei_hebel": 154.54
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 61.48,
+     "verlust_am_stop": -119.35,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "KO",
+   "name": "Coca-Cola",
+   "sektor": "Consumer Staples",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.63 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 94.18,
+    "sma20": 96.55,
+    "rsi14": 44.1,
+    "macd": 0.14,
+    "macd_signal": 0.52,
+    "macd_hist": -0.38,
+    "atr14": 1.71,
+    "atr_pct": 1.82,
+    "adx14": 17.74,
+    "plus_di": 20.64,
+    "minus_di": 30.54,
+    "bb_breite_pct": 6.52,
+    "trendlinie": {
+     "art": "ausbruch_fallend",
+     "wert": 96.86,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": 0.12
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      92.47,
+      93.33
+     ]
+    },
+    "ziel": [
+     94.94,
+     95.37
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 90.77,
+    "support": 93.0,
+    "risiko_pct": 2.74,
+    "chance_pct": 1.73,
+    "crv": 0.63,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 89.06,
+     "barriere_bei_hebel": 74.66
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 41.13,
+     "verlust_am_stop": -70.57,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "PM",
+   "name": "Philip Morris International",
+   "sektor": "Consumer Staples",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.37 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 179.46001,
+    "sma20": 187.23,
+    "rsi14": 36.15,
+    "macd": -3.22,
+    "macd_signal": -3.08,
+    "macd_hist": -0.15,
+    "atr14": 4.97,
+    "atr_pct": 2.77,
+    "adx14": 16.69,
+    "plus_di": 17.7,
+    "minus_di": 29.95,
+    "bb_breite_pct": 11.02,
+    "trendlinie": {
+     "art": "keine",
+     "wert": null,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.06
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      174.49,
+      176.98
+     ]
+    },
+    "ziel": [
+     179.76,
+     181.0
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 169.52,
+    "support": null,
+    "risiko_pct": 4.22,
+    "chance_pct": 1.57,
+    "crv": 0.37,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 164.55,
+     "barriere_bei_hebel": 141.58
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 37.27,
+     "verlust_am_stop": -107.38,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo",
+   "sektor": "Consumer Staples",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 133.97,
+    "sma20": 140.43,
+    "rsi14": 36.32,
+    "macd": -0.85,
+    "macd_signal": 0.33,
+    "macd_hist": -1.18,
+    "atr14": 2.83,
+    "atr_pct": 2.11,
+    "adx14": 20.02,
+    "plus_di": 20.03,
+    "minus_di": 33.98,
+    "bb_breite_pct": 9.63,
+    "trendlinie": {
+     "art": "ausbruch_fallend",
+     "wert": 142.31,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -1.78
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      131.14,
+      132.56
+     ]
+    },
+    "ziel": [
+     141.25,
+     141.96
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 128.31,
+    "support": 131.85,
+    "risiko_pct": 3.21,
+    "chance_pct": 6.56,
+    "crv": 2.04,
+    "hebel": 7,
+    "kein_trade": null,
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 125.48,
+     "barriere_bei_hebel": 113.62
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 227.44,
+     "verlust_am_stop": -114.21,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "MO",
+   "name": "Altria",
+   "sektor": "Consumer Staples",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.45 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 75.41,
+    "sma20": 76.89,
+    "rsi14": 45.26,
+    "macd": 0.62,
+    "macd_signal": 0.77,
+    "macd_hist": -0.14,
+    "atr14": 1.63,
+    "atr_pct": 2.16,
+    "adx14": 14.77,
+    "plus_di": 27.62,
+    "minus_di": 31.47,
+    "bb_breite_pct": 8.51,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 78.58,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.14
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      73.78,
+      74.59
+     ]
+    },
+    "ziel": [
+     75.68,
+     76.09
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 72.15,
+    "support": 73.61,
+    "risiko_pct": 3.27,
+    "chance_pct": 1.46,
+    "crv": 0.45,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 70.52,
+     "barriere_bei_hebel": 59.67
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 34.53,
+     "verlust_am_stop": -83.78,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "MDLZ",
+   "name": "Mondelez",
+   "sektor": "Consumer Staples",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.63 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 64.59,
+    "sma20": 66.62,
+    "rsi14": 41.22,
+    "macd": 0.18,
+    "macd_signal": 0.55,
+    "macd_hist": -0.36,
+    "atr14": 1.37,
+    "atr_pct": 2.13,
+    "adx14": 18.8,
+    "plus_di": 22.33,
+    "minus_di": 26.2,
+    "bb_breite_pct": 4.65,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 66.66,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -1.32
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      63.22,
+      63.91
+     ]
+    },
+    "ziel": [
+     65.21,
+     65.55
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 61.85,
+    "support": 62.38,
+    "risiko_pct": 3.22,
+    "chance_pct": 2.03,
+    "crv": 0.63,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 60.48,
+     "barriere_bei_hebel": 51.13
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 48.85,
+     "verlust_am_stop": -82.58,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "LLY",
+   "name": "Eli Lilly",
+   "sektor": "Health Care",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.85 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 1374.85999,
+    "sma20": 1396.52,
+    "rsi14": 48.8,
+    "macd": 13.57,
+    "macd_signal": 20.78,
+    "macd_hist": -7.21,
+    "atr14": 39.0,
+    "atr_pct": 2.84,
+    "adx14": 23.32,
+    "plus_di": 20.41,
+    "minus_di": 21.21,
+    "bb_breite_pct": 7.61,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 1416.71,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.05
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      1335.86,
+      1355.36
+     ]
+    },
+    "ziel": [
+     1405.25,
+     1415.0
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 1296.86,
+    "support": 1341.46,
+    "risiko_pct": 4.32,
+    "chance_pct": 3.68,
+    "crv": 0.85,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 1257.86,
+     "barriere_bei_hebel": 1084.29
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 90.02,
+     "verlust_am_stop": -109.9,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "sektor": "Health Care",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.8 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 258.48001,
+    "sma20": 270.41,
+    "rsi14": 38.03,
+    "macd": -2.58,
+    "macd_signal": -0.89,
+    "macd_hist": -1.68,
+    "atr14": 6.26,
+    "atr_pct": 2.42,
+    "adx14": 15.17,
+    "plus_di": 18.07,
+    "minus_di": 30.29,
+    "bb_breite_pct": 10.24,
+    "trendlinie": {
+     "art": "ausbruch_fallend",
+     "wert": 262.45,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.94
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      252.22,
+      255.35
+     ]
+    },
+    "ziel": [
+     262.83,
+     264.39
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 245.96,
+    "support": 255.26,
+    "risiko_pct": 3.68,
+    "chance_pct": 2.93,
+    "crv": 0.8,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 239.7,
+     "barriere_bei_hebel": 204.28
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 71.23,
+     "verlust_am_stop": -93.93,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie",
+   "sektor": "Health Care",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "CRV 0.23 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "rsi_steigend"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": true,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": true,
+    "trendlinie": true
+   },
+   "erfuellt": 3,
+   "werte": {
+    "close": 290.78,
+    "sma20": 290.31,
+    "rsi14": 52.4,
+    "macd": 1.11,
+    "macd_signal": 1.33,
+    "macd_hist": -0.23,
+    "atr14": 6.13,
+    "atr_pct": 2.11,
+    "adx14": 16.02,
+    "plus_di": 24.53,
+    "minus_di": 17.81,
+    "bb_breite_pct": 5.61,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 286.3,
+     "ok": true
+    },
+    "atr_abstand_swing_tief": 0.97
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      284.65,
+      287.71
+     ]
+    },
+    "ziel": [
+     289.87,
+     291.4
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 278.51,
+    "support": 283.37,
+    "risiko_pct": 3.2,
+    "chance_pct": 0.75,
+    "crv": 0.23,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 272.38,
+     "barriere_bei_hebel": 230.17
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 16.77,
+     "verlust_am_stop": -81.94,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "UNH",
+   "name": "UnitedHealth Group",
+   "sektor": "Health Care",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 1.01 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": true,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 1,
+   "werte": {
+    "close": 341.69,
+    "sma20": 358.13,
+    "rsi14": 35.7,
+    "macd": -9.65,
+    "macd_signal": -9.96,
+    "macd_hist": 0.32,
+    "atr14": 11.93,
+    "atr_pct": 3.49,
+    "adx14": 28.61,
+    "plus_di": 19.2,
+    "minus_di": 35.9,
+    "bb_breite_pct": 23.66,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 366.6,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -1.42
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      329.76,
+      335.73
+     ]
+    },
+    "ziel": [
+     355.58,
+     358.56
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 316.15,
+    "support": 319.13,
+    "risiko_pct": 5.83,
+    "chance_pct": 5.91,
+    "crv": 1.01,
+    "hebel": 4,
+    "kein_trade": null,
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 304.22,
+     "barriere_bei_hebel": 251.8
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 116.25,
+     "verlust_am_stop": -118.64,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "MRK",
+   "name": "Merck & Co.",
+   "sektor": "Health Care",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)"
+   ],
+   "fehlende_kriterien": [
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": true,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 1,
+   "werte": {
+    "close": 139.17,
+    "sma20": 140.97,
+    "rsi14": 43.31,
+    "macd": -0.79,
+    "macd_signal": -0.81,
+    "macd_hist": 0.02,
+    "atr14": 3.75,
+    "atr_pct": 2.69,
+    "adx14": 11.54,
+    "plus_di": 21.26,
+    "minus_di": 22.62,
+    "bb_breite_pct": 10.31,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 150.57,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.52
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      135.42,
+      137.29
+     ]
+    },
+    "ziel": [
+     153.08,
+     154.02
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 130.42,
+    "support": 131.36,
+    "risiko_pct": 5.0,
+    "chance_pct": 11.5,
+    "crv": 2.3,
+    "hebel": 4,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 126.67,
+     "barriere_bei_hebel": 102.97
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 228.02,
+     "verlust_am_stop": -102.08,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "ABT",
+   "name": "Abbott Laboratories",
+   "sektor": "Health Care",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.67 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 104.099998,
+    "sma20": 105.32,
+    "rsi14": 46.79,
+    "macd": -0.39,
+    "macd_signal": -0.17,
+    "macd_hist": -0.22,
+    "atr14": 2.97,
+    "atr_pct": 2.86,
+    "adx14": 11.22,
+    "plus_di": 25.36,
+    "minus_di": 27.1,
+    "bb_breite_pct": 7.07,
+    "trendlinie": {
+     "art": "ausbruch_fallend",
+     "wert": 107.5,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": 0.67
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      101.13,
+      102.61
+     ]
+    },
+    "ziel": [
+     105.61,
+     106.35
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 98.16,
+    "support": 102.0,
+    "risiko_pct": 4.34,
+    "chance_pct": 2.92,
+    "crv": 0.67,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 95.19,
+     "barriere_bei_hebel": 82.09
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 71.09,
+     "verlust_am_stop": -110.42,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "sektor": "Health Care",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.59 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 671.34003,
+    "sma20": 690.73,
+    "rsi14": 43.08,
+    "macd": 0.09,
+    "macd_signal": 2.44,
+    "macd_hist": -2.35,
+    "atr14": 19.29,
+    "atr_pct": 2.87,
+    "adx14": 15.09,
+    "plus_di": 15.74,
+    "minus_di": 29.25,
+    "bb_breite_pct": 6.91,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 686.85,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.29
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      652.05,
+      661.7
+     ]
+    },
+    "ziel": [
+     678.81,
+     683.63
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 632.77,
+    "support": 661.6,
+    "risiko_pct": 4.37,
+    "chance_pct": 2.59,
+    "crv": 0.59,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 613.48,
+     "barriere_bei_hebel": 529.36
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 62.64,
+     "verlust_am_stop": -111.3,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "ISRG",
+   "name": "Intuitive Surgical",
+   "sektor": "Health Care",
+   "pool": "A",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.3 unter 2.0",
+    "ADX 16.91 unter 20 bei ATR 3.47 %"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 402.67001,
+    "sma20": 420.35,
+    "rsi14": 40.47,
+    "macd": -6.68,
+    "macd_signal": -4.19,
+    "macd_hist": -2.49,
+    "atr14": 13.98,
+    "atr_pct": 3.47,
+    "adx14": 16.91,
+    "plus_di": 15.65,
+    "minus_di": 29.24,
+    "bb_breite_pct": 11.68,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 439.74,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.99
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      388.69,
+      395.68
+     ]
+    },
+    "ziel": [
+     402.0,
+     405.5
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 374.71,
+    "support": 391.92,
+    "risiko_pct": 5.3,
+    "chance_pct": 1.6,
+    "crv": 0.3,
+    "hebel": 4,
+    "kein_trade": "ADX 16.91 unter 20 bei ATR 3.47 %",
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 360.73,
+     "barriere_bei_hebel": 296.76
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 29.95,
+     "verlust_am_stop": -107.99,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA",
+   "sektor": "Information Technology",
+   "pool": "B",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 0.62 unter 2.0",
+    "Hebel 2 unter Minimum 3 (Stop 12.4 % entfernt)"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 127.53,
+    "sma20": 145.71,
+    "rsi14": 32.6,
+    "macd": -15.17,
+    "macd_signal": -14.85,
+    "macd_hist": -0.32,
+    "atr14": 10.09,
+    "atr_pct": 7.91,
+    "adx14": 44.38,
+    "plus_di": 14.83,
+    "minus_di": 41.53,
+    "bb_breite_pct": 34.09,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 236.46,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -2.16
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      117.44,
+      122.48
+     ]
+    },
+    "ziel": [
+     131.87,
+     134.39
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 107.34,
+    "support": null,
+    "risiko_pct": 12.36,
+    "chance_pct": 7.67,
+    "crv": 0.62,
+    "hebel": 2,
+    "kein_trade": "Hebel 2 unter Minimum 3 (Stop 12.4 % entfernt)",
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 97.25,
+     "barriere_bei_hebel": 61.24
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 74.67,
+     "verlust_am_stop": -125.61,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple",
+   "sektor": "Information Technology",
+   "pool": "B",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 1.69 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 338.64999,
+    "sma20": 350.36,
+    "rsi14": 40.61,
+    "macd": -0.27,
+    "macd_signal": 1.35,
+    "macd_hist": -1.62,
+    "atr14": 7.35,
+    "atr_pct": 2.17,
+    "adx14": 12.68,
+    "plus_di": 15.97,
+    "minus_di": 26.6,
+    "bb_breite_pct": 5.71,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 347.71,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.98
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      331.3,
+      334.97
+     ]
+    },
+    "ziel": [
+     353.54,
+     355.38
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 323.95,
+    "support": 334.3,
+    "risiko_pct": 3.29,
+    "chance_pct": 5.54,
+    "crv": 1.69,
+    "hebel": 5,
+    "kein_trade": null,
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 316.6,
+     "barriere_bei_hebel": 267.98
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 136.59,
+     "verlust_am_stop": -84.25,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft",
+   "sektor": "Information Technology",
+   "pool": "B",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 1.27 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": false
+   },
+   "erfuellt": 0,
+   "werte": {
+    "close": 439.91,
+    "sma20": 482.09,
+    "rsi14": 31.81,
+    "macd": -18.35,
+    "macd_signal": -14.59,
+    "macd_hist": -3.76,
+    "atr14": 15.93,
+    "atr_pct": 3.62,
+    "adx14": 27.24,
+    "plus_di": 16.25,
+    "minus_di": 36.63,
+    "bb_breite_pct": 19.46,
+    "trendlinie": {
+     "art": "ausbruch_fallend",
+     "wert": 470.46,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": -0.63
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      423.98,
+      431.95
+     ]
+    },
+    "ziel": [
+     462.34,
+     466.32
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 408.06,
+    "support": null,
+    "risiko_pct": 5.53,
+    "chance_pct": 7.04,
+    "crv": 1.27,
+    "hebel": 4,
+    "kein_trade": null,
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 392.13,
+     "barriere_bei_hebel": 323.96
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 138.71,
+     "verlust_am_stop": -112.61,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom",
+   "sektor": "Information Technology",
+   "pool": "B",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "CRV 1.21 unter 2.0",
+    "ADX 14.2 unter 20 bei ATR 5.5 %"
+   ],
+   "fehlende_kriterien": [
+    "macd_hist_steigend"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": true,
+    "macd_hist_steigend": false,
+    "rsi_steigend": true,
+    "kurs_ueber_sma20": true,
+    "trendlinie": true
+   },
+   "erfuellt": 4,
+   "werte": {
+    "close": 350.79999,
+    "sma20": 326.74,
+    "rsi14": 57.41,
+    "macd": -1.58,
+    "macd_signal": -3.53,
+    "macd_hist": 1.96,
+    "atr14": 19.28,
+    "atr_pct": 5.5,
+    "adx14": 14.2,
+    "plus_di": 33.02,
+    "minus_di": 27.05,
+    "bb_breite_pct": 21.26,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 315.57,
+     "ok": true
+    },
+    "atr_abstand_swing_tief": 2.1
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      331.52,
+      341.16
+     ]
+    },
+    "ziel": [
+     376.02,
+     380.84
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 312.24,
+    "support": 335.81,
+    "risiko_pct": 8.48,
+    "chance_pct": 10.22,
+    "crv": 1.21,
+    "hebel": 2,
+    "kein_trade": "ADX 14.2 unter 20 bei ATR 5.5 %",
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 292.96,
+     "barriere_bei_hebel": 170.58
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 100.18,
+     "verlust_am_stop": -86.77,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle",
+   "sektor": "Information Technology",
+   "pool": "B",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "Earnings am 2026-12-14 (in 3 Tagen)",
+    "CRV 1.67 unter 2.0",
+    "Hebel 2 unter Minimum 3 (Stop 10.8 % entfernt)"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "rsi_steigend",
+    "kurs_ueber_sma20"
+   ],
+   "earnings": {
+    "termin": "2026-12-14",
+    "tage": 3,
+    "status": "ausschluss"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": true,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": true
+   },
+   "erfuellt": 2,
+   "werte": {
+    "close": 97.18,
+    "sma20": 106.83,
+    "rsi14": 37.37,
+    "macd": -7.15,
+    "macd_signal": -6.79,
+    "macd_hist": -0.36,
+    "atr14": 6.76,
+    "atr_pct": 6.96,
+    "adx14": 20.94,
+    "plus_di": 22.98,
+    "minus_di": 32.79,
+    "bb_breite_pct": 30.34,
+    "trendlinie": {
+     "art": "ausbruch_fallend",
+     "wert": 96.18,
+     "ok": true
+    },
+    "atr_abstand_swing_tief": 0.35
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      90.42,
+      93.8
+     ]
+    },
+    "ziel": [
+     110.7,
+     112.39
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 83.66,
+    "support": 92.27,
+    "risiko_pct": 10.81,
+    "chance_pct": 18.02,
+    "crv": 1.67,
+    "hebel": 2,
+    "kein_trade": "Hebel 2 unter Minimum 3 (Stop 10.8 % entfernt)",
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 76.9,
+     "barriere_bei_hebel": 46.9
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 178.17,
+     "verlust_am_stop": -110.1,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices",
+   "sektor": "Information Technology",
+   "pool": "B",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD kreuzt über die Signallinie (fehlt)",
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über SMA20 (fehlt)",
+    "CRV 1.05 unter 2.0",
+    "ADX 19.26 unter 20 bei ATR 8.81 %"
+   ],
+   "fehlende_kriterien": [
+    "macd_ueber_signal",
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "kurs_ueber_sma20"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": false,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": false,
+    "trendlinie": true
+   },
+   "erfuellt": 1,
+   "werte": {
+    "close": 420.28,
+    "sma20": 454.34,
+    "rsi14": 43.22,
+    "macd": -23.8,
+    "macd_signal": -22.95,
+    "macd_hist": -0.85,
+    "atr14": 37.04,
+    "atr_pct": 8.81,
+    "adx14": 19.26,
+    "plus_di": 19.02,
+    "minus_di": 29.35,
+    "bb_breite_pct": 35.04,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 407.31,
+     "ok": true
+    },
+    "atr_abstand_swing_tief": 0.38
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      383.24,
+      401.76
+     ]
+    },
+    "ziel": [
+     459.96,
+     469.22
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 346.2,
+    "support": 370.4,
+    "risiko_pct": 13.83,
+    "chance_pct": 14.49,
+    "crv": 1.05,
+    "hebel": 1,
+    "kein_trade": "ADX 19.26 unter 20 bei ATR 8.81 %",
+    "hinweise": [
+     "ADX unter 20: Trend noch nicht etabliert, Hebel gedeckelt"
+    ],
+    "knockout": {
+     "barriere_hoechstens": 309.16,
+     "barriere_bei_hebel": 0.0
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 70.43,
+     "verlust_am_stop": -71.15,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology",
+   "sektor": "Information Technology",
+   "pool": "B",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Earnings am 2026-12-17 (in 6 Tagen)",
+    "CRV 0.36 unter 2.0",
+    "Hebel 1 unter Minimum 3 (Stop 12.9 % entfernt)"
+   ],
+   "fehlende_kriterien": [
+    "macd_hist_steigend",
+    "rsi_steigend"
+   ],
+   "earnings": {
+    "termin": "2026-12-17",
+    "tage": 6,
+    "status": "ausschluss"
+   },
+   "kriterien": {
+    "macd_ueber_signal": true,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": true,
+    "trendlinie": true
+   },
+   "erfuellt": 3,
+   "werte": {
+    "close": 756.75,
+    "sma20": 698.21,
+    "rsi14": 51.65,
+    "macd": -22.42,
+    "macd_signal": -37.22,
+    "macd_hist": 14.8,
+    "atr14": 62.56,
+    "atr_pct": 8.27,
+    "adx14": 22.01,
+    "plus_di": 27.73,
+    "minus_di": 27.07,
+    "bb_breite_pct": 28.02,
+    "trendlinie": {
+     "art": "aufwaerts",
+     "wert": 689.11,
+     "ok": true
+    },
+    "atr_abstand_swing_tief": 1.46
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      694.19,
+      725.47
+     ]
+    },
+    "ziel": [
+     759.16,
+     774.8
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 631.63,
+    "support": 666.88,
+    "risiko_pct": 12.94,
+    "chance_pct": 4.64,
+    "crv": 0.36,
+    "hebel": 1,
+    "kein_trade": "Hebel 1 unter Minimum 3 (Stop 12.9 % entfernt)",
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 569.07,
+     "barriere_bei_hebel": 0.0
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 21.22,
+     "verlust_am_stop": -66.68,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems",
+   "sektor": "Information Technology",
+   "pool": "B",
+   "status": "abgelehnt",
+   "gruende": [
+    "MACD-Histogramm steigt 3 Tage in Folge (fehlt)",
+    "RSI steigt 3 Tage in Folge (fehlt)",
+    "Kurs schließt über der Trendlinie (fehlt)",
+    "CRV 1.2 unter 2.0"
+   ],
+   "fehlende_kriterien": [
+    "macd_hist_steigend",
+    "rsi_steigend",
+    "trendlinie"
+   ],
+   "earnings": {
+    "termin": null,
+    "status": "keiner_im_fenster"
+   },
+   "kriterien": {
+    "macd_ueber_signal": true,
+    "macd_hist_steigend": false,
+    "rsi_steigend": false,
+    "kurs_ueber_sma20": true,
+    "trendlinie": false
+   },
+   "erfuellt": 2,
+   "werte": {
+    "close": 117.58,
+    "sma20": 102.57,
+    "rsi14": 65.92,
+    "macd": 4.0,
+    "macd_signal": 1.43,
+    "macd_hist": 2.58,
+    "atr14": 4.59,
+    "atr_pct": 3.9,
+    "adx14": 28.84,
+    "plus_di": 36.35,
+    "minus_di": 15.34,
+    "bb_breite_pct": 36.23,
+    "trendlinie": {
+     "art": "keine",
+     "wert": null,
+     "ok": false
+    },
+    "atr_abstand_swing_tief": 5.88
+   },
+   "setup": {
+    "einstieg": {
+     "typ": "limit",
+     "zone": [
+      112.99,
+      115.28
+     ]
+    },
+    "ziel": [
+     123.56,
+     124.71
+    ],
+    "ziel_quelle": "level_historie",
+    "stop": 108.39,
+    "support": 111.66,
+    "risiko_pct": 5.98,
+    "chance_pct": 7.18,
+    "crv": 1.2,
+    "hebel": 4,
+    "kein_trade": null,
+    "hinweise": [],
+    "knockout": {
+     "barriere_hoechstens": 103.8,
+     "barriere_bei_hebel": 86.46
+    },
+    "beispiel_eur": {
+     "einsatz": 500,
+     "gewinn_am_ziel": 141.65,
+     "verlust_am_stop": -121.54,
+     "hinweis": "ohne Spread und Aufgeld; Spread kommt aus dem Produkt-Check"
+    }
+   }
+  }
+ ]
+}
