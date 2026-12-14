@@ -1,0 +1,7 @@
+{"hinweis": "Neulauf 14.12.2026 auf Flos Wunsch (mind. 3 Kandidaten). Basis: Regeln 2.1 aus PR 1, Setups aus deren screening.json, Kriterien je Titel gelockert. Nicht in picks.jsonl gebucht.",
+ "kandidaten": [
+  {"rang": 1, "ticker": "ABBV", "zone": [284.65, 287.71], "ziel": [301.45, 302.98], "stop": 278.51, "crv": 1.49, "hebel": 5, "barriere_hoechstens": 272.38, "gelockert": "Stufe C aus 2.1", "sentiment": "positiv"},
+  {"rang": 2, "ticker": "BKNG", "zone": [149.94, 152.71], "ziel": [173.45, 174.83], "stop": 144.42, "crv": 2.5, "hebel": 4, "barriere_hoechstens": 138.89, "gelockert": "ADX-Sperre aufgehoben", "sentiment": "negativ"},
+  {"rang": 3, "ticker": "CSCO", "zone": [112.99, 115.28], "ziel": [123.56, 124.71], "stop": 108.39, "crv": 1.2, "hebel": 4, "barriere_hoechstens": 103.8, "gelockert": "Technik 2/5, CRV 1.2", "sentiment": "neutral"},
+  {"rang": 4, "ticker": "AVGO", "zone": [331.52, 341.16], "ziel": [376.02, 380.84], "stop": 312.24, "crv": 1.21, "hebel": 2, "barriere_hoechstens": 292.96, "gelockert": "ADX-Sperre und Hebel-Minimum aufgehoben", "sentiment": "neutral"}],
+ "beobachtung": ["MRK", "PG", "MCD", "LOW"]}
